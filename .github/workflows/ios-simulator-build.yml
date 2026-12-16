@@ -1,5 +1,5 @@
 
-name: maddy iOS Build
+name: Defend Dynamix iOS Simulator Build
 
 on:
   workflow_dispatch:
@@ -7,9 +7,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build-ios:
-    name: Build iOS Simulator App
+    name: Build Defend Dynamix for iOS Simulator
     runs-on: macos-26-intel
     steps:
       - name: Checkout source
@@ -37,6 +40,30 @@ jobs:
             echo "Package.swift not found"
           fi
 
+      - name: Install pinned XcodeGen
+        run: |
+          version=$(tr -d '[:space:]' < .xcodegen-version)
+
+          curl -fsSL -o /tmp/xcodegen.zip \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${version}/xcodegen.zip"
+
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
+
+          echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Verify XcodeGen version
+        run: |
+          want=$(tr -d '[:space:]' < .xcodegen-version)
+          have=$(xcodegen --version | sed 's/Version: //' | tr -d '[:space:]')
+
+          echo "Expected: $want"
+          echo "Installed: $have"
+
+          test "$want" = "$have"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
       - name: Resolve Swift packages
         run: |
           xcodebuild \
@@ -59,11 +86,12 @@ jobs:
       - name: Package simulator app
         run: |
           cd build/DerivedData/Build/Products/Debug-iphonesimulator
-          zip -r maddy-Simulator.zip Meshtastic.app
 
-      - name: Upload build artifact
+          zip -r DefendDynamix-iOS-Simulator.zip Meshtastic.app
+
+      - name: Upload simulator artifact
         uses: actions/upload-artifact@v4
         with:
-          name: maddy-iOS-Simulator
-          path: build/DerivedData/Build/Products/Debug-iphonesimulator/maddy-Simulator.zip
-          retention-days: 7
+          name: DefendDynamix-iOS-Simulator
+          path: build/DerivedData/Build/Products/Debug-iphonesimulator/DefendDynamix-iOS-Simulator.zip
+          retention-days: 14

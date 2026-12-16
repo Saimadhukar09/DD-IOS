@@ -10,8 +10,8 @@
 // in this folder and edit it. See docs/developer/contributing.md.
 
 MESHTASTIC_DEVELOPMENT_TEAM = GCH7VS5Y9R
-MESHTASTIC_BUNDLE_ID_PREFIX = gvh.MeshtasticClient
-MESHTASTIC_APP_GROUP = group.gvh.MeshtasticClient
+MESHTASTIC_BUNDLE_ID_PREFIX = com.defenddynamix.ios
+MESHTASTIC_APP_GROUP = group.com.defenddynamix.ios
 MESHTASTIC_APP_ENTITLEMENTS = Meshtastic/Meshtastic.entitlements
 MESHTASTIC_SWIFT_CONDITIONS =
 

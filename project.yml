@@ -1,6 +1,6 @@
 # Generated from project.pbxproj — proof of concept for XcodeGen migration.
 # Regenerate the project with:  xcodegen generate
-name: Meshtastic
+name: DefendDynamix
 
 options:
   # Do not inject XcodeGen's own defaults; every setting below comes
@@ -376,7 +376,7 @@ targets:
           # don't include this folder). Their README (the copyright notice) stays out of every build, as does the model sync manifest.
           EXCLUDED_SOURCE_FILE_NAMES: "README.md model_manifest.json"
           INFOPLIST_FILE: "Meshtastic/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
           LD_RUNPATH_SEARCH_PATHS:
@@ -426,7 +426,7 @@ targets:
           # don't include this folder). Their README (the copyright notice) stays out of every build, as does the model sync manifest.
           EXCLUDED_SOURCE_FILE_NAMES: "README.md model_manifest.json"
           INFOPLIST_FILE: "Meshtastic/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
           LD_RUNPATH_SEARCH_PATHS:
@@ -555,7 +555,7 @@ targets:
           DEVELOPMENT_TEAM: "$(MESHTASTIC_DEVELOPMENT_TEAM)"
           GENERATE_INFOPLIST_FILE: "YES"
           INFOPLIST_FILE: "MeshtasticMessages/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
           LD_RUNPATH_SEARCH_PATHS:
             - "$(inherited)"
@@ -583,7 +583,7 @@ targets:
           DEVELOPMENT_TEAM: "$(MESHTASTIC_DEVELOPMENT_TEAM)"
           GENERATE_INFOPLIST_FILE: "YES"
           INFOPLIST_FILE: "MeshtasticMessages/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
           LD_RUNPATH_SEARCH_PATHS:
             - "$(inherited)"
@@ -619,7 +619,7 @@ targets:
           GCC_C_LANGUAGE_STANDARD: "gnu17"
           GENERATE_INFOPLIST_FILE: "YES"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
-          PRODUCT_BUNDLE_IDENTIFIER: "gvh.MeshtasticClient.MeshtasticUITests"
+          PRODUCT_BUNDLE_IDENTIFIER: "$(MESHTASTIC_BUNDLE_ID_PREFIX).MeshtasticUITests"
           PRODUCT_NAME: "$(TARGET_NAME)"
           SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
           SUPPORTS_MACCATALYST: "YES"
@@ -637,7 +637,7 @@ targets:
           GCC_C_LANGUAGE_STANDARD: "gnu17"
           GENERATE_INFOPLIST_FILE: "YES"
           IPHONEOS_DEPLOYMENT_TARGET: "17.5"
-          PRODUCT_BUNDLE_IDENTIFIER: "gvh.MeshtasticClient.MeshtasticUITests"
+          PRODUCT_BUNDLE_IDENTIFIER: "$(MESHTASTIC_BUNDLE_ID_PREFIX).MeshtasticUITests"
           PRODUCT_NAME: "$(TARGET_NAME)"
           SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
           SUPPORTS_MACCATALYST: "YES"
@@ -724,7 +724,7 @@ targets:
           DEVELOPMENT_TEAM: "$(MESHTASTIC_DEVELOPMENT_TEAM)"
           GENERATE_INFOPLIST_FILE: "YES"
           INFOPLIST_FILE: "Meshtastic Watch App/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           INFOPLIST_KEY_CFBundleIconName: "AppIcon"
           INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Meshtastic needs your location to calculate distance and bearing to mesh nodes during foxhunt."
           INFOPLIST_KEY_WKCompanionAppBundleIdentifier: "$(MESHTASTIC_BUNDLE_ID_PREFIX)"
@@ -752,7 +752,7 @@ targets:
           DEVELOPMENT_TEAM: "$(MESHTASTIC_DEVELOPMENT_TEAM)"
           GENERATE_INFOPLIST_FILE: "YES"
           INFOPLIST_FILE: "Meshtastic Watch App/Info.plist"
-          INFOPLIST_KEY_CFBundleDisplayName: "Meshtastic"
+          INFOPLIST_KEY_CFBundleDisplayName: "Defend Dynamix"
           INFOPLIST_KEY_CFBundleIconName: "AppIcon"
           INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Meshtastic needs your location to calculate distance and bearing to mesh nodes during foxhunt."
           INFOPLIST_KEY_WKCompanionAppBundleIdentifier: "$(MESHTASTIC_BUNDLE_ID_PREFIX)"
