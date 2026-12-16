@@ -19,6 +19,23 @@ jobs:
 
       - name: Show Xcode version
         run: xcodebuild -version
+      - name: Inspect Kp1812 package
+        run: |
+          echo "=== Xcode version ==="
+          xcodebuild -version
+
+          echo "=== Swift version ==="
+          swift --version
+
+          echo "=== Kp1812 package files ==="
+          find Packages/Kp1812 -maxdepth 4 -type f -print
+
+          echo "=== Kp1812 Package.swift ==="
+          if [ -f Packages/Kp1812/Package.swift ]; then
+            cat Packages/Kp1812/Package.swift
+          else
+            echo "Package.swift not found"
+          fi
 
       - name: Resolve Swift packages
         run: |
