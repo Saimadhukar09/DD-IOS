@@ -1,0 +1,81 @@
+
+name: Defend Dynamix iOS Device IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios-device:
+    name: Build iPhone Device IPA
+    runs-on: macos-26-intel
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install pinned XcodeGen
+        run: |
+          version=$(tr -d '[:space:]' < .xcodegen-version)
+
+          curl -fsSL -o /tmp/xcodegen.zip \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${version}/xcodegen.zip"
+
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen-dist
+
+          echo "/tmp/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Verify XcodeGen
+        run: |
+          want=$(tr -d '[:space:]' < .xcodegen-version)
+          have=$(xcodegen --version | sed 's/Version: //' | tr -d '[:space:]')
+          test "$want" = "$have"
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild \
+            -resolvePackageDependencies \
+            -workspace Meshtastic.xcworkspace \
+            -scheme Meshtastic
+
+      - name: Build iOS Device App
+        run: |
+          xcodebuild \
+            -workspace Meshtastic.xcworkspace \
+            -scheme Meshtastic \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+
+          ditto \
+            build/DerivedData/Build/Products/Debug-iphoneos/Meshtastic.app \
+            build/ipa/Payload/Meshtastic.app
+
+          cd build/ipa
+
+          /usr/bin/zip -qry DefendDynamix-iOS-Unsigned.ipa Payload
+
+      - name: Upload device IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DefendDynamix-iOS-Unsigned
+          path: build/ipa/DefendDynamix-iOS-Unsigned.ipa
+          retention-days: 14
